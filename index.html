@@ -6,7 +6,7 @@
 <title>Florença Ambientes Planejados | Móveis sob medida</title>
 <meta name="description" content="Móveis planejados e sob medida, com projeto de designers de interiores.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="barra"></div>
@@ -25,17 +25,20 @@
   <div id="grade"></div>
 </section>
 <section id="depoimentos" class="bloco claro">
-  <h2 class="sobe" data-t="depoimentosTit"></h2>
+  <h2 class="sobe" data-t="depoimentosTit">O que dizem os clientes</h2>
+  <button type="button" class="cta" id="dep-abrir">★ Deixar meu depoimento</button>
   <div id="dep-lista"><p>Seja o primeiro a contar sua experiência.</p></div>
-  <form id="dep-form">
-    <h3>Deixe seu depoimento</h3>
-    <label>Seu nome<input name="nome" required minlength="2" maxlength="60"></label>
-    <label>Nota<select name="nota"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
-    <label>Depoimento<textarea name="texto" rows="4" required minlength="10" maxlength="500"></textarea></label>
-    <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="armadilha">
-    <button class="cta">Enviar</button>
-    <p id="dep-msg" role="status">Seu nome e depoimento poderão ser publicados após aprovação.</p>
-  </form>
+  <dialog id="dep-modal">
+    <div class="topo-modal"><button type="button" id="dep-fechar" aria-label="Fechar">×</button><h3>Conte sua experiência</h3><p>Como foi ter seu ambiente planejado?</p></div>
+    <form id="dep-form">
+      <fieldset class="notas"><legend>Sua nota</legend><input type="radio" name="nota" id="n5" value="5" checked><label for="n5" title="5 de 5">★</label><input type="radio" name="nota" id="n4" value="4"><label for="n4" title="4 de 5">★</label><input type="radio" name="nota" id="n3" value="3"><label for="n3" title="3 de 5">★</label><input type="radio" name="nota" id="n2" value="2"><label for="n2" title="2 de 5">★</label><input type="radio" name="nota" id="n1" value="1"><label for="n1" title="1 de 5">★</label></fieldset>
+      <label>Seu nome<input name="nome" required minlength="2" maxlength="60" placeholder="Como quer ser identificado"></label>
+      <label>Depoimento<textarea name="texto" rows="4" required minlength="10" maxlength="500" placeholder="Escreva aqui (mínimo de 10 letras)"></textarea></label>
+      <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="armadilha">
+      <button class="enviar">Enviar depoimento</button>
+      <p id="dep-msg" role="status">Seu nome e depoimento poderão ser publicados após aprovação.</p>
+    </form>
+  </dialog>
 </section>
 <section id="processo" class="bloco claro">
   <h2 class="sobe" data-t="processoTit"></h2>
@@ -53,10 +56,10 @@
   <p id="dados"></p>
 </section>
 <footer data-t="rodape"></footer>
-<script src="js/dados.js"></script>
+<script src="js/dados.js?v=6"></script>
 <script src="js/firebase-config.js"></script>
-<script src="js/fb.js"></script>
-<script src="js/depoimentos.js"></script>
-<script src="js/app.js"></script>
+<script src="js/fb.js?v=6"></script>
+<script src="js/depoimentos.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>
