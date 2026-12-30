@@ -8,7 +8,7 @@ window.DADOS = {
       img: 'img/banner-1.jpg',
       chamada: 'Projetos sob medida',
       titulo: 'Ambientes que unem estética e rotina',
-      texto: '100% MDF, ferragens com amortecedor e projeto pensado para o seu espaço.'
+      texto: '100% MDF de alta qualidade, dobradiças com amortecedor e projeto pensado para o seu espaço.'
     },
     {
       pos: '2',
@@ -22,24 +22,24 @@ window.DADOS = {
       img: 'img/banner-3.jpg',
       chamada: 'Quartos e closets',
       titulo: 'Conforto do piso ao teto',
-      texto: 'Aproveitamento total do ambiente com fabricação 100% MDF.'
+      texto: 'Aproveitamento total do ambiente com fabricação 100% MDF de alta qualidade.'
     }
   ],
   projetos: [
     {
       img: 'img/proj-1.jpg',
       titulo: 'Cozinha planejada',
-      texto: 'Módulos 100% MDF com dobradiças com amortecedor e aproveitamento funcional.'
+      texto: 'Módulos 100% MDF de alta qualidade com dobradiças com amortecedor e aproveitamento funcional.'
     },
     {
       img: 'img/proj-2.jpg',
       titulo: 'Suíte e closet',
-      texto: 'MarCENARIA sob medida com divisões internas e fechamento silencioso.'
+      texto: 'Marcenaria sob medida em 100% MDF de alta qualidade com divisões internas e fechamento silencioso.'
     },
     {
       img: 'img/proj-3.jpg',
       titulo: 'Sala de estar',
-      texto: 'Painéis e marcenaria alinhados ao projeto de interiores.'
+      texto: 'Painéis e marcenaria 100% MDF alinhados ao projeto de interiores.'
     }
   ],
   textos: {
@@ -47,11 +47,11 @@ window.DADOS = {
     depoimentosTit: 'O que dizem os clientes',
     processoTit: 'Da ideia à montagem',
     etapa1: 'Conversa e medidas',
-    etapa1Txt: 'Entendemos sua rotina, medimos o espaço e definimos o escopo de todos os projetos em 100% MDF.',
+    etapa1Txt: 'Entendemos sua rotina, medimos o espaço e definimos todos os projetos em 100% MDF de alta qualidade.',
     etapa2: 'Projeto',
-    etapa2Txt: 'Você vê a proposta e ajusta cores, ferragens — incluindo dobradiças com amortecedor — e acabamentos.',
+    etapa2Txt: 'Você vê a proposta e ajusta cores, materiais em 100% MDF de alta qualidade e dobradiças com amortecedor.',
     etapa3: 'Produção',
-    etapa3Txt: 'Todos os projetos são fabricados em 100% MDF com dobradiças com amortecedor, conforme aprovado.',
+    etapa3Txt: 'Todos os projetos são produzidos em 100% MDF de alta qualidade com dobradiças com amortecedor.',
     etapa4: 'Montagem',
     etapa4Txt: 'Instalamos no local, regulamos as dobradiças com amortecedor e conferimos cada acabamento.',
     contatoTit: 'Vamos planejar o seu ambiente?',
