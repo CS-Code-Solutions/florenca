@@ -86,7 +86,7 @@ $('#salvar').onclick = async () => {
 const abrir = sim => { $('#login').hidden = sim; $('#painel').hidden = !sim; };
 (async () => {
   try { f = await iniciarFirebase(); } catch (e) { console.error(e); }
-  if (!f) { $('#msg').textContent = 'Firebase ainda não configurado.'; $('#login').onsubmit = e => e.preventDefault(); return; }
+  if (!f) { $('#msg').textContent = window.FIREBASE_CONFIG?.apiKey ? 'Não foi possível carregar o Firebase. Verifique a conexão e recarregue.' : 'Firebase ainda não configurado.'; $('#login').onsubmit = e => e.preventDefault(); return; }
   f.au.onAuthStateChanged(f.auth, async u => {
     abrir(!!u);
     if (!u) return;
@@ -96,7 +96,7 @@ const abrir = sim => { $('#login').hidden = sim; $('#painel').hidden = !sim; };
   $('#login').onsubmit = async e => {
     e.preventDefault();
     try { await f.au.signInWithEmailAndPassword(f.auth, $('#email').value, $('#senha').value); $('#senha').value = ''; }
-    catch { $('#msg').textContent = 'E-mail ou senha incorretos.'; }
+    catch (erro) { $('#msg').textContent = `Não foi possível entrar (${erro.code}). Confira o e-mail e a senha.`; }
   };
   $('#sair').onclick = () => f.au.signOut(f.auth);
 })();
