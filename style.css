@@ -25,6 +25,9 @@ p{margin:0}
 .topo>a:first-child{margin-right:auto}.topo>a:first-child img{width:140px!important}
 .links{display:flex;gap:32px}.links a{padding:10px 0}
 .cta{background:#F29A8C;color:#1E2A45;font-weight:600;padding:10px 22px;border-radius:999px;white-space:nowrap}
+.cta-sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.cta-sec:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.acoes-contato{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 .burger{display:none;width:44px;height:44px;border:0;background:transparent;color:#1E2A45;font-size:26px;cursor:pointer}
 @media (max-width:700px){
 .topo{gap:10px;padding:10px 16px}.topo>a:first-child img{width:112px!important}
