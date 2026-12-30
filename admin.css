@@ -10,12 +10,15 @@ button{min-height:44px;padding:8px 18px;border:1px solid #1E2A45;border-radius:9
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#fff;position:sticky;top:0;z-index:2}
 header img{width:110px}
 main{max-width:900px;margin:0 auto;padding:16px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;padding:4px 0 8px}
-@media (max-width:640px){
-  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  nav::-webkit-scrollbar{display:none}
-  nav button{flex:0 0 auto;padding:8px 14px;font-size:14px}
-}
+
+/* Barra de abas em linha única + cascata "+ Mais" */
+.abas-wrap{position:relative;margin-bottom:14px;padding:4px 0}
+nav{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:hidden}
+nav button{flex:0 0 auto;padding:8px 14px;font-size:14px}
+.mais-btn{flex:0 0 auto;padding:8px 14px;font-size:14px;font-weight:600;border-style:dashed}
+.mais-cascata{position:absolute;top:calc(100% + 4px);right:0;z-index:10;min-width:190px;background:#fff;border:1px solid #D8DCE6;border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 16px 36px rgba(30,42,69,.18)}
+.mais-cascata button{width:100%;text-align:left;border-radius:12px;min-height:40px;padding:8px 14px}
+
 .card{display:flex;flex-wrap:wrap;gap:16px;background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;align-items:center}
 .card>.foto{flex:0 0 132px;max-width:132px}
 .card>.campos{flex:1 1 220px;min-width:0}
