@@ -20,7 +20,6 @@ window.DADOS = {
     p('hall', 'Hall', 'Espelho curvo iluminado')
   ],
   textos: {
-    destaqueTit: 'Living com personalidade', destaqueTxt: 'Projeto em Portão: cozinha, jantar e estar integrados.',
     projetosTit: 'Projetos que viraram casa', processoTit: 'Da ideia à montagem',
     etapa1: 'Conversa e medidas', etapa1Txt: 'Entendemos sua rotina e medimos o espaço.',
     etapa2: 'Projeto', etapa2Txt: 'Você vê a proposta e ajusta cores e materiais.',
@@ -30,5 +29,5 @@ window.DADOS = {
     rodape: 'Florença Ambientes Planejados | Móveis sob medida'
   },
   contato: { whatsapp: '', telefone: '', instagram: 'florencaplanejados', email: '', endereco: '', cidade: '' },
-  imagens: { logo: 'img/logo.jpg', destaque: 'img/jantar.jpg' }
+  imagens: { logo: 'img/logo.jpg' }
 };

@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 let f, D = structuredClone(window.DADOS), fotos = {}, aba = 'Banner';
-const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', destaqueTit: 'Título do destaque', destaqueTxt: 'Texto do destaque', projetosTit: 'Título dos projetos', processoTit: 'Título das etapas', contatoTit: 'Título do contato', contatoTxt: 'Texto do contato', rodape: 'Rodapé', whatsapp: 'WhatsApp com DDI e DDD (55...)', telefone: 'Telefone', instagram: 'Instagram', email: 'E-mail', endereco: 'Endereço', cidade: 'Cidade', logo: 'Logo', destaque: 'Foto de destaque' };
+const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', projetosTit: 'Título dos projetos', processoTit: 'Título das etapas', contatoTit: 'Título do contato', contatoTxt: 'Texto do contato', rodape: 'Rodapé', whatsapp: 'WhatsApp com DDI e DDD (55...)', telefone: 'Telefone', instagram: 'Instagram', email: 'E-mail', endereco: 'Endereço', cidade: 'Cidade', logo: 'Logo' };
 const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const aviso = t => $('#aviso').textContent = t;
 const mudou = () => aviso('Há alterações não salvas.');
@@ -55,7 +55,7 @@ function desenhar() {
       return card(foto(x, 'img', 'Trocar foto'), campos);
     }));
   } else if (aba === 'Imagens') {
-    $('#itens').replaceChildren(card(foto(D.imagens, 'logo', ROTULOS.logo), foto(D.imagens, 'destaque', ROTULOS.destaque)));
+    $('#itens').replaceChildren(card(foto(D.imagens, 'logo', ROTULOS.logo)));
   } else {
     const o = aba === 'Textos' ? D.textos : D.contato;
     $('#itens').replaceChildren(card(el('div', { className: 'campos' }, ...Object.keys(o).map(k => campo(o, k, ROTULOS[k] || k.replace('etapa', 'Etapa ').replace('Txt', ': descrição'))))));
@@ -70,7 +70,7 @@ $('#salvar').onclick = async () => {
   if (!f) return aviso('Configure o Firebase para salvar.');
   const botao = $('#salvar'); botao.disabled = true; aviso('Salvando...');
   try {
-    const alvos = [...D.banner, ...D.projetos].map(x => [x, 'img']).concat([[D.imagens, 'logo'], [D.imagens, 'destaque']]);
+    const alvos = [...D.banner, ...D.projetos].map(x => [x, 'img']).concat([[D.imagens, 'logo']]);
     for (const [o, k] of alvos) {
       if (!o[k].startsWith('data:')) continue;
       const id = crypto.randomUUID();
@@ -89,7 +89,7 @@ const abrir = sim => { $('#login').hidden = sim; $('#painel').hidden = !sim; };
   f.au.onAuthStateChanged(f.auth, async u => {
     abrir(!!u);
     if (!u) return;
-    try { const r = await lerConteudo(f); D = r.dados; fotos = r.fotos; desenhar(); }
+    try { const r = await lerConteudo(f); D = r.dados; fotos = r.fotos; delete D.imagens.destaque; delete D.textos.destaqueTit; delete D.textos.destaqueTxt; desenhar(); }
     catch (e) { console.error(e); abrir(false); $('#msg').textContent = 'Erro ao carregar o conteúdo. Recarregue a página.'; }
   });
   $('#login').onsubmit = async e => {
