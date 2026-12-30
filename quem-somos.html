@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="img/ico.png?v=22">
-<link rel="apple-touch-icon" href="img/ico.png?v=22">
-<script src="js/anti-flicker.js?v=22"></script>
+<link rel="icon" type="image/png" href="img/ico.png?v=23">
+<link rel="apple-touch-icon" href="img/ico.png?v=23">
+<script src="js/anti-flicker.js?v=23"></script>
 <title>Quem somos e Localização | Florença Ambientes Planejados</title>
 <meta name="description" content="Conheça a Florença Ambientes Planejados e veja nossa localização em Sapucaia do Sul.">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://SEU-DOMINIO.github.io/florenca/banner-share.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <div class="barra"></div>
@@ -60,8 +60,12 @@
 
       <div class="info-card">
         <h3>Atendimento</h3>
-        <p><strong>Manhã:</strong> 09:00 – 12:00<br><strong>Tarde:</strong> 13:30 – 18:30</p>
-        <p style="margin-top:10px;font-size:14px;opacity:.8">Horário de referência (quarta-feira). Consulte no WhatsApp para confirmar feriados e fins de semana.</p>
+        <p>
+          <strong>Segunda a sexta:</strong> 09:00–12:00 · 13:30–18:30<br>
+          <strong>Sábado:</strong> 09:00–16:00<br>
+          <strong>Domingo:</strong> Fechada
+        </p>
+        <p style="margin-top:10px;font-size:14px;opacity:.8">Consulte no WhatsApp para confirmar feriados e agendamentos especiais.</p>
       </div>
 
       <div class="info-card">
@@ -94,6 +98,14 @@
 </footer>
 
 <script>
+(() => {
+  const isCampo = el => Boolean(el && el.closest && el.closest('input, textarea, select, [contenteditable="true"]'));
+  document.addEventListener('contextmenu', e => { if (!isCampo(e.target)) e.preventDefault(); }, { capture: true });
+  document.addEventListener('dragstart', e => { if (e.target.closest('img') || !isCampo(e.target)) e.preventDefault(); }, { capture: true });
+  document.addEventListener('selectstart', e => { if (!isCampo(e.target)) e.preventDefault(); }, { capture: true });
+  document.addEventListener('copy', e => { if (!isCampo(e.target)) e.preventDefault(); }, { capture: true });
+  document.addEventListener('cut', e => { if (!isCampo(e.target)) e.preventDefault(); }, { capture: true });
+})();
 // Quem pediu menos movimento vê só a imagem parada
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('.qs-video'); v.removeAttribute('autoplay'); v.pause(); }
 const menu = document.querySelector('.links'), burger = document.querySelector('.burger');
