@@ -12,6 +12,7 @@ window.iniciarDepoimentos = async f => {
   form.onsubmit = async e => {
     e.preventDefault();
     if (form.site.value) return; // armadilha contra robôs
+    if (!form.lgpd?.checked) { msg.textContent = 'Marque o aceite da Política de Privacidade para enviar.'; return; }
     const botao = form.querySelector('button'); botao.disabled = true;
     try {
       await fs.addDoc(fs.collection(db, 'pendentes'), { nome: form.nome.value.trim(), texto: form.texto.value.trim(), nota: Number(form.nota.value), criado: fs.serverTimestamp() });
