@@ -1,40 +1,64 @@
-// Conteúdo inicial. Depois do primeiro "Salvar" no painel, o Firebase passa a valer.
-const b = (img, chamada, titulo, texto, pos) => ({ img: 'img/' + img + '.jpg', chamada, titulo, texto, pos });
-const p = (img, titulo, texto) => ({ img: 'img/' + img + '.jpg', titulo, texto });
 window.DADOS = {
+  imagens: {
+    logo: 'img/logo.png'
+  },
   banner: [
-    b('living', '11 anos transformando lares', 'Sua casa, do seu jeito', 'Móveis planejados e sob medida para a vida que você vive.', '1'),
-    b('jantar', 'Ambientes integrados', 'Onde os encontros acontecem', 'Cozinha e jantar desenhados para reunir quem você ama.', '2'),
-    b('quarto1', 'Suítes', 'Descansar também é um projeto', 'Madeira, luz e calma na medida do seu quarto.', '3'),
-    b('cozinha2', 'Cozinhas', 'Beleza que funciona todo dia', 'Cada gaveta e cada porta no lugar certo.', '4'),
-    b('quarto2', 'Quartos', 'Cada centímetro pensado em você', 'Projeto de designers de interiores, do traço à montagem.', '5')
+    {
+      pos: '1',
+      img: 'img/banner-1.jpg',
+      chamada: 'Projetos sob medida',
+      titulo: 'Ambientes que unem estética e rotina',
+      texto: '100% MDF, ferragens com amortecedor e projeto pensado para o seu espaço.'
+    },
+    {
+      pos: '2',
+      img: 'img/banner-2.jpg',
+      chamada: 'Cozinhas planejadas',
+      titulo: 'Organização inteligente em cada detalhe',
+      texto: 'Acabamentos duráveis e fechamento suave no dia a dia.'
+    },
+    {
+      pos: '3',
+      img: 'img/banner-3.jpg',
+      chamada: 'Quartos e closets',
+      titulo: 'Conforto do piso ao teto',
+      texto: 'Aproveitamento total do ambiente com fabricação 100% MDF.'
+    }
   ],
   projetos: [
-    p('sala', 'Sala com adega', 'Painel de TV, lareira e adega iluminada'),
-    p('cozinha2', 'Cozinha integrada', 'Armários claros e luz embutida'),
-    p('quarto2', 'Quarto do casal', 'Cômoda, painel e roupeiro espelhado'),
-    p('quarto1', 'Suíte em madeira', 'Painel, bancada e espelho iluminado'),
-    p('lareira', 'Estar com lareira', 'Madeira, pedra e luz indireta'),
-    p('bar', 'Área de refeições', 'Projeto Spalding, com @thaisdutra.interiores'),
-    p('tv', 'Sala de estar', 'Painel de TV com ripado'),
-    p('cozinha', 'Cozinha compacta', 'Torre de forno em madeira'),
-    p('hall', 'Hall', 'Espelho curvo iluminado')
+    {
+      img: 'img/proj-1.jpg',
+      titulo: 'Cozinha planejada',
+      texto: 'Módulos 100% MDF com dobradiças com amortecedor e aproveitamento funcional.'
+    },
+    {
+      img: 'img/proj-2.jpg',
+      titulo: 'Suíte e closet',
+      texto: 'MarCENARIA sob medida com divisões internas e fechamento silencioso.'
+    },
+    {
+      img: 'img/proj-3.jpg',
+      titulo: 'Sala de estar',
+      texto: 'Painéis e marcenaria alinhados ao projeto de interiores.'
+    }
   ],
   textos: {
-    projetosTit: 'Projetos que viraram casa', depoimentosTit: 'O que dizem os clientes', processoTit: 'Da ideia à montagem',
-    etapa1: 'Conversa e medidas', etapa1Txt: 'Entendemos sua rotina e medimos o espaço.',
-    etapa2: 'Projeto', etapa2Txt: 'Você vê a proposta e ajusta cores e materiais.',
-    etapa3: 'Produção', etapa3Txt: 'As peças são feitas conforme o projeto aprovado.',
-    etapa4: 'Montagem', etapa4Txt: 'Instalamos e conferimos cada acabamento.',
-    contatoTit: 'Vamos planejar o seu ambiente?', contatoTxt: 'Residencial e corporativo. Conte sua ideia e solicite um orçamento.',
-    rodape: 'Florença Ambientes Planejados | Móveis sob medida'
+    projetosTit: 'Projetos',
+    depoimentosTit: 'O que dizem os clientes',
+    processoTit: 'Da ideia à montagem',
+    etapa1: 'Conversa e medidas',
+    etapa1Txt: 'Entendemos sua rotina, medimos o espaço e definimos o escopo de todos os projetos em 100% MDF.',
+    etapa2: 'Projeto',
+    etapa2Txt: 'Você vê a proposta e ajusta cores, ferragens — incluindo dobradiças com amortecedor — e acabamentos.',
+    etapa3: 'Produção',
+    etapa3Txt: 'Todos os projetos são fabricados em 100% MDF com dobradiças com amortecedor, conforme aprovado.',
+    etapa4: 'Montagem',
+    etapa4Txt: 'Instalamos no local, regulamos as dobradiças com amortecedor e conferimos cada acabamento.',
+    contatoTit: 'Vamos planejar o seu ambiente?',
+    contatoTxt: 'Preencha os dados abaixo para montar seu orçamento no WhatsApp.'
   },
   contato: {
     whatsapp: '555182075474',
-    telefone: '+55 51 8207-5474',
-    instagram: 'florencaplanejados',
-    email: 'florencaplanejados@gmail.com',
-    endereco: 'Av. João Pereira de Vargas, 367 - Centro',
-    cidade: 'Sapucaia do Sul - RS'
+    instagram: 'florencaplanejados'
   }
 };
