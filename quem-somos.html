@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="anti-flicker.js?v=16"></script>
+<script src="js/anti-flicker.js?v=16"></script>
 <title>Quem somos e Localização | Florença Ambientes Planejados</title>
 <meta name="description" content="Conheça a Florença Ambientes Planejados e veja nossa localização em Sapucaia do Sul.">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://SEU-DOMINIO.github.io/florenca/banner-share.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <div class="barra"></div>
@@ -35,13 +35,20 @@
   <button class="burger" aria-label="Menu">☰</button>
 </header>
 
-<section class="bloco claro">
-  <div class="info-wrap">
-    <h1 style="font-size:clamp(32px,4vw,52px);font-weight:300;margin-bottom:20px">Quem somos</h1>
-    <p style="max-width:65ch;margin-bottom:36px">
+<section class="qs-capa">
+  <video class="qs-video" autoplay muted loop playsinline preload="metadata" poster="video/quem-somos.jpg" aria-hidden="true" tabindex="-1">
+    <source src="video/quem-somos.mp4" type="video/mp4">
+  </video>
+  <div class="qs-texto">
+    <h1>Quem somos</h1>
+    <p>
       A <strong>Florença Ambientes Planejados</strong> é uma loja de móveis e decoração dedicada a projetos residenciais e corporativos sob medida. Cadastrada desde janeiro de 2021, unimos design de interiores, funcionalidade e acabamento cuidadoso para transformar cada espaço.
     </p>
+  </div>
+</section>
 
+<section class="bloco claro">
+  <div class="info-wrap">
     <div class="info-grid">
       <div class="info-card">
         <h3>Localização</h3>
@@ -85,6 +92,8 @@
 </footer>
 
 <script>
+// Quem pediu menos movimento vê só a imagem parada
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('.qs-video'); v.removeAttribute('autoplay'); v.pause(); }
 const menu = document.querySelector('.links'), burger = document.querySelector('.burger');
 const fecharMenu = () => menu.classList.remove('aberto');
 burger.onclick = e => { e.stopPropagation(); menu.classList.toggle('aberto'); };
