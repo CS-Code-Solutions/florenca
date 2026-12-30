@@ -16,7 +16,16 @@ window.iniciarDepoimentos = async f => {
     const botao = form.querySelector('button'); botao.disabled = true;
     try {
       await fs.addDoc(fs.collection(db, 'pendentes'), { nome: form.nome.value.trim(), texto: form.texto.value.trim(), nota: Number(form.nota.value), criado: fs.serverTimestamp() });
-      form.reset(); msg.textContent = 'Obrigado! Seu depoimento aparecerá após a aprovação.';
+      form.reset();
+      msg.textContent = 'Obrigado! Seu depoimento aparecerá após a aprovação.';
+      modal.close();
+      let aviso = lista.parentElement.querySelector('.dep-enviado');
+      if (!aviso) {
+        aviso = no('p', '', 'dep-enviado');
+        aviso.setAttribute('role', 'status');
+        lista.before(aviso);
+      }
+      aviso.textContent = 'Obrigado! Seu depoimento foi enviado e aparecerá após a aprovação.';
     } catch (erro) { console.error(erro); msg.textContent = 'Não foi possível enviar. Tente novamente.'; }
     botao.disabled = false;
   };
