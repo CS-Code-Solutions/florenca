@@ -8,9 +8,13 @@ function render(d, fotos = {}) {
   $('#grade').innerHTML = d.projetos.map((p, i) => `<figure class="${i % 2 ? 'abre' : 'sobe'}"><div class="foto"><img src="${src(p.img)}" alt="${esc(p.titulo)}"></div><figcaption><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></figcaption></figure>`).join('');
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = d.textos[e.dataset.t] ?? e.textContent);
   $('#logo').src = fotos[d.imagens.logo] || d.imagens.logo;
-  const c = d.contato, zap = c.whatsapp.replace(/\D/g, '');
-  $('#falar').href = zap ? `https://wa.me/${zap}` : `https://www.instagram.com/${encodeURIComponent(c.instagram.replace('@', ''))}`;
-  $('#falar').textContent = zap ? 'Falar pelo WhatsApp' : 'Falar pelo Instagram';
+  const c = d.contato || {};
+  const zap = String(c.whatsapp || '555182075474').replace(/\D/g, '') || '555182075474';
+  const insta = String(c.instagram || 'florencaplanejados').replace(/^@/, '').trim() || 'florencaplanejados';
+  $('#falar-zap').href = `https://wa.me/${zap}`;
+  $('#falar-zap').textContent = 'Chamar no WhatsApp';
+  $('#falar-insta').href = `https://www.instagram.com/${encodeURIComponent(insta)}`;
+  $('#falar-insta').textContent = 'Visitar Instagram';
   $('#dados').textContent = [c.telefone, c.email, c.endereco, c.cidade].filter(Boolean).join(' · ');
   ir(0);
 }
