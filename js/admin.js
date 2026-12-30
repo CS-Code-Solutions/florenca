@@ -4,11 +4,17 @@ const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', projeto
 const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const aviso = t => $('#aviso').textContent = t;
 const mudou = () => aviso('Há alterações não salvas.');
-function campo(obj, k, rotulo = ROTULOS[k] || k) {
+
+function campo(obj, k, rotulo = ROTULOS[k] || k, aoMudar) {
   const i = el('input', { value: obj[k] ?? '' });
-  i.oninput = () => { obj[k] = i.value; mudou(); };
+  i.oninput = () => {
+    obj[k] = i.value;
+    mudou();
+    aoMudar?.();
+  };
   return el('label', {}, rotulo, i);
 }
+
 function reduzir(file, png) {
   return new Promise((ok, erro) => {
     const img = new Image();
@@ -23,6 +29,7 @@ function reduzir(file, png) {
     img.src = URL.createObjectURL(file);
   });
 }
+
 function foto(obj, k, rotulo, aberto = true) {
   const img = el('img', { src: fotos[obj[k]] || obj[k], alt: rotulo });
   const i = el('input', { type: 'file', accept: 'image/*' });
@@ -36,7 +43,54 @@ function foto(obj, k, rotulo, aberto = true) {
     ? el('div', { className: 'foto' }, img, el('label', {}, rotulo, i))
     : el('div', { className: 'foto' }, img);
 }
+
 const card = (classe, ...x) => el('div', { className: `card ${classe}`.trim() }, ...x);
+
+function criarPreviewTextos() {
+  const box = el('div', { className: 'preview-box', id: 'pv-textos' });
+  atualizarPreviewTextos(box);
+  return box;
+}
+
+function atualizarPreviewTextos(box = $('#pv-textos')) {
+  if (!box) return;
+  const t = D.textos || {};
+  const proj0 = D.projetos?.[0] || { img: 'img/cozinha2.jpg', titulo: 'Cozinha integrada', texto: 'Armários claros e luz embutida' };
+  const imgProj = fotos[proj0.img] || proj0.img;
+
+  box.replaceChildren(
+    el('p', { className: 'preview-label', textContent: 'Pré-visualização no site (atualiza ao digitar)' }),
+    el('div', { className: 'pv-sec' },
+      el('h3', { textContent: t.projetosTit || 'Título dos projetos' }),
+      el('div', { className: 'pv-proj' },
+        el('img', { src: imgProj, alt: proj0.titulo || 'Projeto' }),
+        el('div', {},
+          el('strong', { textContent: proj0.titulo || 'Projeto' }),
+          el('p', { textContent: proj0.texto || '' })
+        )
+      )
+    ),
+    el('div', { className: 'pv-sec claro', style: 'text-align:center' },
+      el('h3', { textContent: t.depoimentosTit || 'Título dos depoimentos' }),
+      el('span', { className: 'pv-dep', textContent: '★ Deixar meu depoimento' })
+    ),
+    el('div', { className: 'pv-sec claro' },
+      el('h3', { textContent: t.processoTit || 'Título das etapas' }),
+      el('div', { className: 'pv-etapas' },
+        ...[1, 2, 3, 4].map(n => el('div', { className: 'pv-etapa' },
+          el('strong', { textContent: t[`etapa${n}`] || `Etapa ${n}` }),
+          el('span', { textContent: t[`etapa${n}Txt`] || '' })
+        ))
+      )
+    ),
+    el('div', { className: 'pv-sec escuro' },
+      el('h3', { textContent: t.contatoTit || 'Título do contato' }),
+      el('p', { textContent: t.contatoTxt || '' }),
+      el('span', { className: 'pv-dep', textContent: 'Chamar no WhatsApp' })
+    )
+  );
+}
+
 function desenhar() {
   const lista = aba === 'Banner' ? D.banner : aba === 'Projetos' ? D.projetos : null;
   $('#abas').replaceChildren(...['Banner', 'Projetos', 'Textos', 'Contato', 'Imagens', 'Depoimentos'].map(n => el('button', {
@@ -96,11 +150,19 @@ function desenhar() {
     }));
   } else if (aba === 'Imagens') {
     $('#itens').replaceChildren(card('aberto', foto(D.imagens, 'logo', ROTULOS.logo, true)));
+  } else if (aba === 'Textos') {
+    const o = D.textos;
+    const preview = criarPreviewTextos();
+    const formCampos = el('div', { className: 'campos' },
+      ...Object.keys(o).map(k => campo(o, k, ROTULOS[k] || k.replace('etapa', 'Etapa ').replace('Txt', ': descrição'), () => atualizarPreviewTextos(preview)))
+    );
+    $('#itens').replaceChildren(card('aberto', preview), card('aberto', formCampos));
   } else {
-    const o = aba === 'Textos' ? D.textos : D.contato;
-    $('#itens').replaceChildren(card('aberto', el('div', { className: 'campos' }, ...Object.keys(o).map(k => campo(o, k, ROTULOS[k] || k.replace('etapa', 'Etapa ').replace('Txt', ': descrição'))))));
+    const o = D.contato;
+    $('#itens').replaceChildren(card('aberto', el('div', { className: 'campos' }, ...Object.keys(o).map(k => campo(o, k, ROTULOS[k] || k)))));
   }
 }
+
 $('#add').onclick = () => {
   const novo = { img: 'img/living.jpg', titulo: 'Novo título', texto: '' };
   if (aba === 'Banner') D.banner.push({ ...novo, chamada: '', pos: '3' }); else D.projetos.push(novo);
