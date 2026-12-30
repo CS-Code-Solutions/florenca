@@ -86,10 +86,20 @@ $('#salvar').onclick = async () => {
 const abrir = sim => { $('#login').hidden = sim; $('#painel').hidden = !sim; };
 (async () => {
   try { f = await iniciarFirebase(); } catch (e) { console.error(e); }
-  if (!f) { $('#msg').textContent = window.FIREBASE_CONFIG?.apiKey ? 'Não foi possível carregar o Firebase. Verifique a conexão e recarregue.' : 'Firebase ainda não configurado.'; $('#login').onsubmit = e => e.preventDefault(); return; }
+  if (!f) {
+    window.AntiFlicker?.reveal?.();
+    $('#msg').textContent = window.FIREBASE_CONFIG?.apiKey ? 'Não foi possível carregar o Firebase. Verifique a conexão e recarregue.' : 'Firebase ainda não configurado.';
+    $('#login').onsubmit = e => e.preventDefault();
+    return;
+  }
   f.au.onAuthStateChanged(f.auth, async u => {
     abrir(!!u);
-    if (!u) return;
+    if (!u) {
+      window.AntiFlicker?.clearSession?.();
+      window.AntiFlicker?.reveal?.();
+      return;
+    }
+    window.AntiFlicker?.reveal?.({ uid: u.uid });
     try { const r = await lerConteudo(f); D = r.dados; fotos = r.fotos; delete D.imagens.destaque; delete D.textos.destaqueTit; delete D.textos.destaqueTxt; desenhar(); }
     catch (e) { console.error(e); abrir(false); $('#msg').textContent = 'Erro ao carregar o conteúdo. Recarregue a página.'; }
   });
@@ -98,7 +108,10 @@ const abrir = sim => { $('#login').hidden = sim; $('#painel').hidden = !sim; };
     try { await f.au.signInWithEmailAndPassword(f.auth, $('#email').value, $('#senha').value); $('#senha').value = ''; }
     catch (erro) { $('#msg').textContent = `Não foi possível entrar (${erro.code}). Confira o e-mail e a senha.`; }
   };
-  $('#sair').onclick = () => f.au.signOut(f.auth);
+  $('#sair').onclick = () => {
+    window.AntiFlicker?.clearSession?.();
+    f.au.signOut(f.auth);
+  };
 })();
 
 async function depoimentos() {
