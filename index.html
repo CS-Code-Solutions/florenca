@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="anti-flicker.js?v=17"></script>
+<script src="anti-flicker.js?v=18"></script>
 <title>Florença Ambientes Planejados | Móveis sob medida</title>
 <meta name="description" content="Móveis planejados e sob medida, com projeto de designers de interiores.">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Móveis planejados e sob medida, com projeto de designers de interiores.">
 <meta name="twitter:image" content="https://SEU-DOMINIO.github.io/florenca/banner-share.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <div class="barra"></div>
@@ -76,10 +76,47 @@
 <section id="contato" class="bloco escuro">
   <h2 class="sobe" data-t="contatoTit"></h2>
   <p data-t="contatoTxt"></p>
-  <div class="acoes-contato">
-    <a id="falar-zap" class="cta" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-    <a id="falar-insta" class="cta cta-sec" target="_blank" rel="noopener noreferrer">Visitar Instagram</a>
-  </div>
+
+  <form id="orc-form" class="orc-card" novalidate>
+    <div class="orc-grid">
+      <label>Seu nome
+        <input id="orc-nome" type="text" required placeholder="Ex.: Ana Paula">
+      </label>
+      <label>Cidade
+        <input id="orc-cidade" type="text" required placeholder="Ex.: Sapucaia do Sul">
+      </label>
+      <label class="orc-full">Endereço onde vai realizar o projeto
+        <input id="orc-endereco" type="text" required placeholder="Rua, número, bairro ou condomínio">
+      </label>
+    </div>
+
+    <div class="orc-comodos">
+      <span class="orc-label">Quais cômodos deseja fazer?</span>
+      <div class="comodos-chips" id="orc-chips">
+        <button type="button" class="chip" data-comodo="Cozinha">Cozinha</button>
+        <button type="button" class="chip" data-comodo="Sala de estar">Sala de estar</button>
+        <button type="button" class="chip" data-comodo="Sala de jantar">Sala de jantar</button>
+        <button type="button" class="chip" data-comodo="Quarto do casal">Quarto do casal</button>
+        <button type="button" class="chip" data-comodo="Quarto infantil">Quarto infantil</button>
+        <button type="button" class="chip" data-comodo="Suíte / Closet">Suíte / Closet</button>
+        <button type="button" class="chip" data-comodo="Banheiro">Banheiro</button>
+        <button type="button" class="chip" data-comodo="Área de serviço">Área de serviço</button>
+        <button type="button" class="chip" data-comodo="Home office">Home office</button>
+        <button type="button" class="chip" data-comodo="Área gourmet">Área gourmet</button>
+      </div>
+      <label class="orc-full" style="margin-top:10px">Outros detalhes ou cômodos (opcional)
+        <input id="orc-extra" type="text" placeholder="Ex.: painel de TV, torre de forno, medidas aproximadas">
+      </label>
+    </div>
+
+    <p id="orc-aviso" class="orc-aviso" role="status"></p>
+
+    <div class="acoes-contato">
+      <button type="submit" id="falar-zap" class="cta">Enviar orçamento no WhatsApp</button>
+      <a id="falar-insta" class="cta cta-sec" target="_blank" rel="noopener noreferrer">Visitar Instagram</a>
+    </div>
+  </form>
+
   <p id="dados"></p>
 </section>
 <footer>
@@ -88,10 +125,10 @@
     <div><a href="https://cs-code-solutions.github.io/CS-Code-Solutions/" target="_blank" rel="noopener noreferrer">Powered by CS Code Solutions</a></div>
   </div>
 </footer>
-<script src="js/dados.js?v=17"></script>
-<script src="js/firebase-config.js?v=17"></script>
-<script src="js/fb.js?v=17"></script>
-<script src="js/depoimentos.js?v=17"></script>
-<script src="js/app.js?v=17"></script>
+<script src="js/dados.js?v=18"></script>
+<script src="js/firebase-config.js?v=18"></script>
+<script src="js/fb.js?v=18"></script>
+<script src="js/depoimentos.js?v=18"></script>
+<script src="js/app.js?v=18"></script>
 </body>
 </html>
