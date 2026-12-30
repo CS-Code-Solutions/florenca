@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 let f, D = structuredClone(window.DADOS), fotos = {}, aba = 'Banner';
-const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', projetosTit: 'Título dos projetos', processoTit: 'Título das etapas', contatoTit: 'Título do contato', contatoTxt: 'Texto do contato', rodape: 'Rodapé', whatsapp: 'WhatsApp com DDI e DDD (55...)', telefone: 'Telefone', instagram: 'Instagram', email: 'E-mail', endereco: 'Endereço', cidade: 'Cidade', logo: 'Logo' };
+const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', projetosTit: 'Título dos projetos', processoTit: 'Título das etapas', depoimentosTit: 'Título dos depoimentos', contatoTit: 'Título do contato', contatoTxt: 'Texto do contato', rodape: 'Rodapé', whatsapp: 'WhatsApp com DDI e DDD (55...)', telefone: 'Telefone', instagram: 'Instagram', email: 'E-mail', endereco: 'Endereço', cidade: 'Cidade', logo: 'Logo' };
 const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const aviso = t => $('#aviso').textContent = t;
 const mudou = () => aviso('Há alterações não salvas.');
@@ -37,8 +37,9 @@ function foto(obj, k, rotulo) {
 const card = (...x) => el('div', { className: 'card' }, ...x);
 function desenhar() {
   const lista = aba === 'Banner' ? D.banner : aba === 'Projetos' ? D.projetos : null;
-  $('#abas').replaceChildren(...['Banner', 'Projetos', 'Textos', 'Contato', 'Imagens'].map(n => el('button', { textContent: n, className: n === aba ? 'on' : '', onclick: () => { aba = n; desenhar(); } })));
+  $('#abas').replaceChildren(...['Banner', 'Projetos', 'Textos', 'Contato', 'Imagens', 'Depoimentos'].map(n => el('button', { textContent: n, className: n === aba ? 'on' : '', onclick: () => { aba = n; desenhar(); } })));
   $('#add').hidden = !lista;
+  if (aba === 'Depoimentos') return depoimentos();
   if (lista) {
     $('#itens').replaceChildren(...lista.map((x, i) => {
       const campos = el('div', { className: 'campos' });
@@ -99,3 +100,29 @@ const abrir = sim => { $('#login').hidden = sim; $('#painel').hidden = !sim; };
   };
   $('#sair').onclick = () => f.au.signOut(f.auth);
 })();
+
+async function depoimentos() {
+  const caixa = $('#itens');
+  if (!f) return caixa.replaceChildren('Configure o Firebase para ver os depoimentos.');
+  caixa.replaceChildren('Carregando...');
+  const { fs, db } = f;
+  const ler = async (col, campo) => (await fs.getDocs(fs.query(fs.collection(db, col), fs.orderBy(campo, 'desc'), fs.limit(50)))).docs;
+  try {
+    const [novos, aceitos] = await Promise.all([ler('pendentes', 'criado'), ler('depoimentos', 'aprovadoEm')]);
+    if (aba !== 'Depoimentos') return;
+    const agir = async acao => { try { await acao(); } catch (e) { console.error(e); alert('Não foi possível concluir. Confira as regras.'); } depoimentos(); };
+    const item = (d, extra, ...botoes) => { const x = d.data(); return card(el('div', { className: 'campos' }, el('strong', { textContent: `${x.nome} · ${'★'.repeat(x.nota)}` }), el('p', { textContent: x.texto }), el('small', { textContent: extra }), el('div', {}, ...botoes))); };
+    const botao = (textContent, onclick, className = '') => el('button', { textContent, onclick, className });
+    caixa.replaceChildren(
+      el('h2', { textContent: `Aguardando aprovação (${novos.length})` }),
+      ...novos.map(d => item(d, '', botao('Aceitar', () => agir(() => {
+        const lote = fs.writeBatch(db);
+        lote.set(fs.doc(db, 'depoimentos', d.id), { ...d.data(), aprovadoEm: fs.serverTimestamp() });
+        lote.delete(d.ref);
+        return lote.commit();
+      }), 'p'), ' ', botao('Recusar', () => { if (confirm('Recusar e apagar?')) agir(() => fs.deleteDoc(d.ref)); }))),
+      el('h2', { textContent: 'Aprovados' }),
+      ...aceitos.map((d, i) => item(d, i < 10 ? 'Aparecendo no site' : 'Fora dos 10 mais recentes', botao('Remover', () => { if (confirm('Remover do site?')) agir(() => fs.deleteDoc(d.ref)); })))
+    );
+  } catch (e) { console.error(e); caixa.replaceChildren('Erro ao carregar. Publique as novas regras do Firestore.'); }
+}

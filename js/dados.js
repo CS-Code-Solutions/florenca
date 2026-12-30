@@ -20,7 +20,7 @@ window.DADOS = {
     p('hall', 'Hall', 'Espelho curvo iluminado')
   ],
   textos: {
-    projetosTit: 'Projetos que viraram casa', processoTit: 'Da ideia à montagem',
+    projetosTit: 'Projetos que viraram casa', depoimentosTit: 'O que dizem os clientes', processoTit: 'Da ideia à montagem',
     etapa1: 'Conversa e medidas', etapa1Txt: 'Entendemos sua rotina e medimos o espaço.',
     etapa2: 'Projeto', etapa2Txt: 'Você vê a proposta e ajusta cores e materiais.',
     etapa3: 'Produção', etapa3Txt: 'As peças são feitas conforme o projeto aprovado.',
