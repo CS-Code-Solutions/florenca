@@ -75,10 +75,6 @@ section[id]{scroll-margin-top:70px}
 body{font-family:Outfit,system-ui,sans-serif;color:#1E2A45;line-height:1.6}
 html{scroll-behavior:smooth}
 .barra{position:fixed;top:0;left:0;right:0;height:4px;background:#F29A8C;transform-origin:left;z-index:6}
-.faixa{position:relative;height:620px;overflow:hidden;overflow:clip;display:flex;align-items:flex-end}
-.faixa>img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
-.caixa{position:relative;margin:0 6% 48px;padding:28px 34px;max-width:460px;background:#1E2A45;color:#fff;border-radius:20px}
-.caixa h2{font-size:34px;font-weight:300}
 .bloco{padding:96px 6%}
 .bloco>h2{font-size:clamp(32px,4vw,52px);font-weight:300;margin-bottom:40px}
 #grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 24px}
