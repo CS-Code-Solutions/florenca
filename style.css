@@ -86,3 +86,11 @@ li{flex:1 1 220px;border-top:2px solid #F29A8C;padding-top:20px}
 .escuro>h2{margin:0;max-width:18ch}
 footer{padding:28px 6%;text-align:center;font-size:15px}
 #pontos{display:flex}
+#dep-lista{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+blockquote{flex:0 0 min(320px,85%);margin:0;scroll-snap-align:start;background:#fff;border-radius:20px;padding:26px;box-sizing:border-box;overflow-wrap:anywhere}
+blockquote p{margin:8px 0 16px}
+.estrelas{color:#C9584A;letter-spacing:3px}
+#dep-form{max-width:520px;margin:40px auto 0;display:flex;flex-direction:column;gap:14px}
+#dep-form input,#dep-form select,#dep-form textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border:1px solid #8D94A6;border-radius:12px;background:#fff;color:#1E2A45}
+#dep-form button{border:0;font:inherit;font-weight:600;min-height:48px;cursor:pointer}
+#dep-form .armadilha{position:absolute;left:-9999px;width:1px}
