@@ -28,6 +28,13 @@ window.DADOS = {
     contatoTit: 'Vamos planejar o seu ambiente?', contatoTxt: 'Residencial e corporativo. Conte sua ideia e solicite um orçamento.',
     rodape: 'Florença Ambientes Planejados | Móveis sob medida'
   },
-  contato: { whatsapp: '555182075474', telefone: '+55 51 8207-5474', instagram: 'florencaplanejados', email: '', endereco: '', cidade: '' },
+  contato: {
+    whatsapp: '555182075474',
+    telefone: '+55 51 8207-5474',
+    instagram: 'florencaplanejados',
+    email: 'florencaplanejados@gmail.com',
+    endereco: 'Av. João Pereira de Vargas, 367 - Centro',
+    cidade: 'Sapucaia do Sul - RS'
+  },
   imagens: { logo: 'img/logo.jpg' }
 };
