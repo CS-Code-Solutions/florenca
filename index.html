@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="img/ico.png?v=22">
-<link rel="apple-touch-icon" href="img/ico.png?v=22">
-<script src="js/anti-flicker.js?v=22"></script>
+<link rel="icon" type="image/png" href="img/ico.png?v=23">
+<link rel="apple-touch-icon" href="img/ico.png?v=23">
+<script src="js/anti-flicker.js?v=23"></script>
 <title>Florença Ambientes Planejados | Móveis sob medida</title>
 <meta name="description" content="Móveis planejados e sob medida, com projeto de designers de interiores.">
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Móveis planejados e sob medida, com projeto de designers de interiores.">
 <meta name="twitter:image" content="https://SEU-DOMINIO.github.io/florenca/banner-share.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <div class="barra"></div>
@@ -125,10 +125,20 @@
     <div><a href="https://cs-code-solutions.github.io/CS-Code-Solutions/" target="_blank" rel="noopener noreferrer">Powered by CS Code Solutions</a></div>
   </div>
 </footer>
-<script src="js/dados.js?v=22"></script>
-<script src="js/firebase-config.js?v=22"></script>
-<script src="js/fb.js?v=22"></script>
-<script src="js/depoimentos.js?v=22"></script>
-<script src="js/app.js?v=22"></script>
+<script>
+(() => {
+  const isCampo = el => Boolean(el && el.closest && el.closest('input, textarea, select, [contenteditable="true"]'));
+  document.addEventListener('contextmenu', e => { if (!isCampo(e.target)) e.preventDefault(); }, { capture: true });
+  document.addEventListener('dragstart', e => { if (e.target.closest('img') || !isCampo(e.target)) e.preventDefault(); }, { capture: true });
+  document.addEventListener('selectstart', e => { if (!isCampo(e.target)) e.preventDefault(); }, { capture: true });
+  document.addEventListener('copy', e => { if (!isCampo(e.target)) e.preventDefault(); }, { capture: true });
+  document.addEventListener('cut', e => { if (!isCampo(e.target)) e.preventDefault(); }, { capture: true });
+})();
+</script>
+<script src="js/dados.js?v=23"></script>
+<script src="js/firebase-config.js?v=23"></script>
+<script src="js/fb.js?v=23"></script>
+<script src="js/depoimentos.js?v=23"></script>
+<script src="js/app.js?v=23"></script>
 </body>
 </html>
