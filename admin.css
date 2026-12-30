@@ -10,9 +10,9 @@ button{min-height:44px;padding:8px 18px;border:1px solid #1E2A45;border-radius:9
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#fff;position:sticky;top:0;z-index:2}
 header img{width:110px}
 main{max-width:900px;margin:0 auto;padding:16px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;padding:4px 0 8px}
 @media (max-width:640px){
-  nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   nav::-webkit-scrollbar{display:none}
   nav button{flex:0 0 auto;padding:8px 14px;font-size:14px}
 }
@@ -27,6 +27,24 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .resumo-sub{font-size:13px;color:#5A6172;margin:0 0 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acoes-card{display:flex;flex-wrap:wrap;gap:8px}
 .editor-extra{margin-top:14px;padding-top:14px;border-top:1px solid #ECE7E2}
+
+/* Pré-visualização da aba Textos */
+.preview-box{width:100%;display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.preview-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#5A6172;margin:0}
+.pv-sec{background:#fff;border-radius:16px;padding:16px;border:1px solid #E8E2DC}
+.pv-sec.claro{background:#F6F3F0}
+.pv-sec.escuro{background:#1E2A45;color:#fff;text-align:center}
+.pv-sec h3{margin:0 0 10px;font-size:20px;font-weight:400}
+.pv-proj{display:flex;gap:12px;align-items:center}
+.pv-proj img{width:76px;height:90px;object-fit:cover;border-radius:12px;flex:0 0 76px}
+.pv-proj p{margin:0;font-size:13px;color:#5A6172}
+.pv-etapas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.pv-etapa{border-top:2px solid #F29A8C;padding-top:8px}
+.pv-etapa strong{display:block;font-size:13px;margin-bottom:2px}
+.pv-etapa span{display:block;font-size:12px;color:#5A6172;line-height:1.35}
+.pv-dep{display:inline-block;padding:6px 14px;border-radius:999px;background:#F29A8C;color:#1E2A45;font-size:12px;font-weight:600}
+.pv-sec.escuro p{margin:0 0 10px;font-size:13px;opacity:.9}
+
 #login{position:relative;width:min(400px,calc(100% - 32px));margin:9vh auto;padding:30px 28px;background:#fff;border-radius:28px;display:flex;flex-direction:column;gap:6px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 #login::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#1e2a4599,#1e2a45cc),url(img/living.jpg) center/cover}
 #login img{width:190px;align-self:center}
