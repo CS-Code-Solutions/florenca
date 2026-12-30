@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="anti-flicker.js?v=15"></script>
+<script src="anti-flicker.js?v=16"></script>
 <title>Quem somos e Localização | Florença Ambientes Planejados</title>
 <meta name="description" content="Conheça a Florença Ambientes Planejados e veja nossa localização em Sapucaia do Sul.">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://SEU-DOMINIO.github.io/florenca/banner-share.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <div class="barra"></div>
@@ -85,8 +85,12 @@
 </footer>
 
 <script>
-document.querySelector('.burger').onclick = () => document.querySelector('.links').classList.toggle('aberto');
-document.querySelector('.links').onclick = () => document.querySelector('.links').classList.remove('aberto');
+const menu = document.querySelector('.links'), burger = document.querySelector('.burger');
+const fecharMenu = () => menu.classList.remove('aberto');
+burger.onclick = e => { e.stopPropagation(); menu.classList.toggle('aberto'); };
+menu.onclick = e => { if (e.target.closest('a')) fecharMenu(); };
+document.addEventListener('click', e => { if (menu.classList.contains('aberto') && !e.target.closest('.topo')) fecharMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aberto')) fecharMenu(); });
 </script>
 </body>
 </html>
