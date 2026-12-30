@@ -1,5 +1,6 @@
 const $ = s => document.querySelector(s);
-let f, D = structuredClone(window.DADOS), fotos = {}, aba = 'Banner', editando = null;
+let f, D = structuredClone(window.DADOS), fotos = {}, aba = 'Banner', editando = null, cascataAberta = false;
+const ABAS = ['Banner', 'Projetos', 'Textos', 'Contato', 'Imagens', 'Depoimentos'];
 const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', projetosTit: 'Título dos projetos', processoTit: 'Título das etapas', depoimentosTit: 'Título dos depoimentos', contatoTit: 'Título do contato', contatoTxt: 'Texto do contato', rodape: 'Rodapé', whatsapp: 'WhatsApp com DDI e DDD (55...)', telefone: 'Telefone', instagram: 'Instagram', email: 'E-mail', endereco: 'Endereço', cidade: 'Cidade', logo: 'Logo' };
 const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const aviso = t => $('#aviso').textContent = t;
@@ -45,6 +46,92 @@ function foto(obj, k, rotulo, aberto = true) {
 }
 
 const card = (classe, ...x) => el('div', { className: `card ${classe}`.trim() }, ...x);
+
+function garantirContainerAbas() {
+  const nav = $('#abas');
+  let wrap = nav.parentElement.classList.contains('abas-wrap') ? nav.parentElement : null;
+  if (!wrap) {
+    wrap = el('div', { className: 'abas-wrap' });
+    nav.replaceWith(wrap);
+    wrap.append(nav);
+  }
+  let cascata = wrap.querySelector('.mais-cascata');
+  if (!cascata) {
+    cascata = el('div', { className: 'mais-cascata', hidden: true });
+    wrap.append(cascata);
+  }
+  return { nav, cascata };
+}
+
+function montarAbas() {
+  const { nav, cascata } = garantirContainerAbas();
+  const criarBotao = n => el('button', {
+    textContent: n,
+    className: n === aba ? 'on' : '',
+    onclick: () => { aba = n; editando = null; cascataAberta = false; desenhar(); }
+  });
+
+  const botoes = ABAS.map(criarBotao);
+  const maisBtn = el('button', {
+    textContent: '+ Mais',
+    className: `mais-btn ${cascataAberta ? 'on' : ''}`,
+    type: 'button',
+    onclick: e => {
+      e.stopPropagation();
+      cascataAberta = !cascataAberta;
+      cascata.hidden = !cascataAberta;
+      maisBtn.classList.toggle('on', cascataAberta);
+    }
+  });
+
+  nav.replaceChildren(...botoes, maisBtn);
+
+  // Mede quais abas cabem na largura disponível sem quebrar nem rolar
+  const larguraDisp = nav.clientWidth;
+  const gap = 8;
+  const reservadoMais = 92;
+  let usadas = 0;
+  let corte = ABAS.length;
+
+  for (let i = 0; i < ABAS.length; i++) {
+    const w = botoes[i].offsetWidth + (i > 0 ? gap : 0);
+    const sobram = i < ABAS.length - 1;
+    const limite = sobram ? larguraDisp - reservadoMais : larguraDisp;
+    if (usadas + w > limite && i > 0) {
+      corte = i;
+      break;
+    }
+    usadas += w;
+  }
+
+  const visiveis = botoes.slice(0, corte);
+  const extras = ABAS.slice(corte);
+
+  if (extras.length) {
+    cascata.replaceChildren(...extras.map(criarBotao));
+    cascata.hidden = !cascataAberta;
+    nav.replaceChildren(...visiveis, maisBtn);
+  } else {
+    cascataAberta = false;
+    cascata.hidden = true;
+    nav.replaceChildren(...visiveis);
+  }
+}
+
+document.addEventListener('click', e => {
+  if (!cascataAberta) return;
+  if (!e.target.closest('.abas-wrap')) {
+    cascataAberta = false;
+    const cascata = document.querySelector('.mais-cascata');
+    const maisBtn = document.querySelector('.mais-btn');
+    if (cascata) cascata.hidden = true;
+    if (maisBtn) maisBtn.classList.remove('on');
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (!$('#painel').hidden) montarAbas();
+});
 
 function criarPreviewTextos() {
   const box = el('div', { className: 'preview-box', id: 'pv-textos' });
@@ -93,11 +180,7 @@ function atualizarPreviewTextos(box = $('#pv-textos')) {
 
 function desenhar() {
   const lista = aba === 'Banner' ? D.banner : aba === 'Projetos' ? D.projetos : null;
-  $('#abas').replaceChildren(...['Banner', 'Projetos', 'Textos', 'Contato', 'Imagens', 'Depoimentos'].map(n => el('button', {
-    textContent: n,
-    className: n === aba ? 'on' : '',
-    onclick: () => { aba = n; editando = null; desenhar(); }
-  })));
+  montarAbas();
   $('#add').hidden = !lista;
   if (aba === 'Depoimentos') return depoimentos();
   if (lista) {
