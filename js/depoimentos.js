@@ -1,3 +1,8 @@
+const modal = document.querySelector('#dep-modal');
+document.querySelector('#dep-abrir').onclick = () => modal.showModal();
+document.querySelector('#dep-fechar').onclick = () => modal.close();
+modal.onclick = e => { if (e.target === modal) modal.close(); };
+document.querySelector('#dep-form').onsubmit = e => { e.preventDefault(); document.querySelector('#dep-msg').textContent = 'Não foi possível conectar. Tente novamente em instantes.'; };
 // Público: envia para "pendentes" e mostra os 10 últimos aprovados.
 window.iniciarDepoimentos = async f => {
   const form = document.querySelector('#dep-form'), msg = document.querySelector('#dep-msg'), lista = document.querySelector('#dep-lista');

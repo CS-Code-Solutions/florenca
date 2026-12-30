@@ -6,7 +6,7 @@ function render(d, fotos = {}) {
   $('#slides').innerHTML = d.banner.map((s, i) => `<div class="s k${i % 5 + 1} p${esc(s.pos)}"><img src="${src(s.img)}" alt="${esc(s.titulo)}"><div class="t"><span>${esc(s.chamada)}</span><h2>${esc(s.titulo)}</h2><p>${esc(s.texto)}</p><a href="#contato">Pedir orçamento</a></div></div>`).join('');
   $('#pontos').innerHTML = d.banner.map((_, i) => `<button class="d" data-i="${i}" aria-label="Foto ${i + 1}"></button>`).join('');
   $('#grade').innerHTML = d.projetos.map((p, i) => `<figure class="${i % 2 ? 'abre' : 'sobe'}"><div class="foto"><img src="${src(p.img)}" alt="${esc(p.titulo)}"></div><figcaption><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></figcaption></figure>`).join('');
-  document.querySelectorAll('[data-t]').forEach(e => e.textContent = d.textos[e.dataset.t]);
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = d.textos[e.dataset.t] ?? e.textContent);
   $('#logo').src = fotos[d.imagens.logo] || d.imagens.logo;
   const c = d.contato, zap = c.whatsapp.replace(/\D/g, '');
   $('#falar').href = zap ? `https://wa.me/${zap}` : `https://www.instagram.com/${encodeURIComponent(c.instagram.replace('@', ''))}`;
