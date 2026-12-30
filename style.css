@@ -116,3 +116,6 @@ blockquote p{margin:8px 0 16px}
 .notas label:active{transform:scale(1.3)}
 #dep-msg{font-size:13px;text-align:center;color:#5A6172;margin:0}
 #dep-form input.armadilha{position:absolute;left:-9999px;width:1px}
+figure.abre{animation:none}
+@supports (animation-timeline:view()){figure.abre .foto{animation:abre linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
+@media (prefers-reduced-motion:reduce){figure.abre .foto{animation:none}}
