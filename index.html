@@ -1,17 +1,32 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-public-page>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="anti-flicker.js?v=12"></script>
 <title>Florença Ambientes Planejados | Móveis sob medida</title>
 <meta name="description" content="Móveis planejados e sob medida, com projeto de designers de interiores.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Florença Ambientes Planejados">
+<meta property="og:title" content="Florença Ambientes Planejados | Móveis sob medida">
+<meta property="og:description" content="Móveis planejados e sob medida, com projeto de designers de interiores.">
+<meta property="og:url" content="https://SEU-DOMINIO.github.io/florenca/">
+<meta property="og:image" content="https://SEU-DOMINIO.github.io/florenca/banner-share.jpg">
+<meta property="og:image:secure_url" content="https://SEU-DOMINIO.github.io/florenca/banner-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Florença Ambientes Planejados | Móveis sob medida">
+<meta name="twitter:description" content="Móveis planejados e sob medida, com projeto de designers de interiores.">
+<meta name="twitter:image" content="https://SEU-DOMINIO.github.io/florenca/banner-share.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div class="barra"></div>
 <header class="topo">
-  <a href="#inicio"><img id="logo" src="img/logo.jpg" alt="Florença"></a>
+  <a href="#inicio"><img id="logo" src="img/logo.jpg" alt="Logo da Florença Ambientes Planejados"></a>
   <nav class="links"><a href="#projetos">Projetos</a><a href="#depoimentos">Depoimentos</a><a href="#processo">Como trabalhamos</a></nav>
   <a class="cta" href="#contato">Orçamento</a>
   <button class="burger" aria-label="Menu">☰</button>
@@ -34,6 +49,10 @@
       <fieldset class="notas"><legend>Sua nota</legend><input type="radio" name="nota" id="n5" value="5" checked><label for="n5" title="5 de 5">★</label><input type="radio" name="nota" id="n4" value="4"><label for="n4" title="4 de 5">★</label><input type="radio" name="nota" id="n3" value="3"><label for="n3" title="3 de 5">★</label><input type="radio" name="nota" id="n2" value="2"><label for="n2" title="2 de 5">★</label><input type="radio" name="nota" id="n1" value="1"><label for="n1" title="1 de 5">★</label></fieldset>
       <label>Seu nome<input name="nome" required minlength="2" maxlength="60" placeholder="Como quer ser identificado"></label>
       <label>Depoimento<textarea name="texto" rows="4" required minlength="10" maxlength="500" placeholder="Escreva aqui (mínimo de 10 letras)"></textarea></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px">
+        <input type="checkbox" name="lgpd" required style="width:auto;margin-top:3px">
+        <span>Concordo com o tratamento dos meus dados conforme a <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade (LGPD)</a>.</span>
+      </label>
       <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="armadilha">
       <button class="enviar">Enviar depoimento</button>
       <p id="dep-msg" role="status">Seu nome e depoimento poderão ser publicados após aprovação.</p>
@@ -57,14 +76,15 @@
 </section>
 <footer>
   <span data-t="rodape"></span>
+  · <a href="privacidade.html">Privacidade e Termos</a>
   <div class="assinatura-cs">
     © 2027 | Florença Ambientes Planejados · <a href="https://cs-code-solutions.github.io/CS-Code-Solutions/" target="_blank" rel="noopener noreferrer">Powered by CS Code Solutions</a>
   </div>
 </footer>
-<script src="js/dados.js?v=11"></script>
-<script src="js/firebase-config.js?v=11"></script>
-<script src="js/fb.js?v=11"></script>
-<script src="js/depoimentos.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/dados.js?v=12"></script>
+<script src="js/firebase-config.js?v=12"></script>
+<script src="js/fb.js?v=12"></script>
+<script src="js/depoimentos.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>
