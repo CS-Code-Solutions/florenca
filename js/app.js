@@ -14,7 +14,6 @@ function render(d, fotos = {}) {
   const insta = String(c.instagram || 'florencaplanejados').replace(/^@/, '').trim() || 'florencaplanejados';
   $('#falar-insta').href = `https://www.instagram.com/${encodeURIComponent(insta)}`;
   $('#falar-insta').textContent = 'Visitar Instagram';
-  $('#dados').textContent = [c.telefone, c.email, c.endereco, c.cidade].filter(Boolean).join(' · ');
   ir(0);
 }
 
