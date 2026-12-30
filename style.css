@@ -171,3 +171,6 @@ figure.abre{animation:none}
 .qs-video{width:100%;opacity:1;-webkit-mask-image:none;mask-image:none}
 .qs-capa::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,20,38,.2),rgba(14,20,38,.85) 75%)}
 }
+
+/* Foto ao fundo do "Vamos planejar o seu ambiente?" */
+#contato.escuro{background:linear-gradient(180deg,rgba(22,32,56,.84),rgba(30,42,69,.76) 50%,rgba(30,42,69,.9)),url(img/sala.jpg) center/cover no-repeat #1E2A45}
