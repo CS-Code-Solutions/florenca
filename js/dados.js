@@ -36,6 +36,5 @@ window.DADOS = {
     email: 'florencaplanejados@gmail.com',
     endereco: 'Av. João Pereira de Vargas, 367 - Centro',
     cidade: 'Sapucaia do Sul - RS'
-  },
-  imagens: { logo: 'img/logo.jpg' }
+  }
 };

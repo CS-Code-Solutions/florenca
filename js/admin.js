@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
 let f, D = structuredClone(window.DADOS), fotos = {}, aba = 'Banner', editando = null, cascataAberta = false;
-const ABAS = ['Banner', 'Projetos', 'Textos', 'Contato', 'Imagens', 'Depoimentos'];
-const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', projetosTit: 'Título dos projetos', processoTit: 'Título das etapas', depoimentosTit: 'Título dos depoimentos', contatoTit: 'Título do contato', contatoTxt: 'Texto do contato', rodape: 'Rodapé', whatsapp: 'WhatsApp com DDI e DDD (55...)', telefone: 'Telefone', instagram: 'Instagram', email: 'E-mail', endereco: 'Endereço', cidade: 'Cidade', logo: 'Logo' };
+const ABAS = ['Banner', 'Projetos', 'Textos', 'Contato', 'Depoimentos'];
+const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', projetosTit: 'Título dos projetos', processoTit: 'Título das etapas', depoimentosTit: 'Título dos depoimentos', contatoTit: 'Título do contato', contatoTxt: 'Texto do contato', rodape: 'Rodapé', whatsapp: 'WhatsApp com DDI e DDD (55...)', telefone: 'Telefone', instagram: 'Instagram', email: 'E-mail', endereco: 'Endereço', cidade: 'Cidade' };
 const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const aviso = t => $('#aviso').textContent = t;
 const mudou = () => aviso('Há alterações não salvas.');
@@ -16,7 +16,7 @@ function campo(obj, k, rotulo = ROTULOS[k] || k, aoMudar) {
   return el('label', {}, rotulo, i);
 }
 
-function reduzir(file, png) {
+function reduzir(file) {
   return new Promise((ok, erro) => {
     const img = new Image();
     img.onload = () => {
@@ -24,7 +24,7 @@ function reduzir(file, png) {
       const c = el('canvas', { width: img.width * r, height: img.height * r });
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(img.src);
-      ok(c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.78));
+      ok(c.toDataURL('image/jpeg', 0.78));
     };
     img.onerror = erro;
     img.src = URL.createObjectURL(file);
@@ -36,7 +36,7 @@ function foto(obj, k, rotulo, aberto = true) {
   const i = el('input', { type: 'file', accept: 'image/*' });
   i.onchange = async () => {
     if (!i.files[0]) return;
-    const data = await reduzir(i.files[0], k === 'logo');
+    const data = await reduzir(i.files[0]);
     if (data.length > 900000) return aviso('Imagem grande demais. Escolha outra.');
     obj[k] = img.src = data; mudou();
   };
@@ -231,8 +231,6 @@ function desenhar() {
       }
       return card(aberto ? 'aberto' : '', foto(x, 'img', 'Trocar foto', aberto), campos);
     }));
-  } else if (aba === 'Imagens') {
-    $('#itens').replaceChildren(card('aberto', foto(D.imagens, 'logo', ROTULOS.logo, true)));
   } else if (aba === 'Textos') {
     const o = D.textos;
     const preview = criarPreviewTextos();
@@ -256,7 +254,7 @@ $('#salvar').onclick = async () => {
   if (!f) return aviso('Configure o Firebase para salvar.');
   const botao = $('#salvar'); botao.disabled = true; aviso('Salvando...');
   try {
-    const alvos = [...D.banner, ...D.projetos].map(x => [x, 'img']).concat([[D.imagens, 'logo']]);
+    const alvos = [...D.banner, ...D.projetos].map(x => [x, 'img']);
     for (const [o, k] of alvos) {
       if (!o[k].startsWith('data:')) continue;
       const id = crypto.randomUUID();
@@ -285,7 +283,7 @@ const abrir = sim => { $('#login').hidden = sim; $('#painel').hidden = !sim; };
       return;
     }
     window.AntiFlicker?.reveal?.({ uid: u.uid });
-    try { const r = await lerConteudo(f); D = r.dados; fotos = r.fotos; delete D.imagens.destaque; delete D.textos.destaqueTit; delete D.textos.destaqueTxt; desenhar(); }
+    try { const r = await lerConteudo(f); D = r.dados; fotos = r.fotos; delete D.textos.destaqueTit; delete D.textos.destaqueTxt; desenhar(); }
     catch (e) { console.error(e); abrir(false); $('#msg').textContent = 'Erro ao carregar o conteúdo. Recarregue a página.'; }
   });
   $('#login').onsubmit = async e => {
