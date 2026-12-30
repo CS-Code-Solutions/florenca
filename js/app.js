@@ -31,7 +31,11 @@ function ir(n) {
 $('#ant').onclick = () => ir(atual - 1);
 $('#prox').onclick = () => ir(atual + 1);
 $('#pontos').onclick = e => { if (e.target.dataset.i) ir(+e.target.dataset.i); };
-$('.burger').onclick = () => $('.links').classList.toggle('aberto');
-$('.links').onclick = () => $('.links').classList.remove('aberto');
+const menu = $('.links'), burger = $('.burger');
+const fecharMenu = () => menu.classList.remove('aberto');
+burger.onclick = e => { e.stopPropagation(); menu.classList.toggle('aberto'); };
+menu.onclick = e => { if (e.target.closest('a')) fecharMenu(); };
+document.addEventListener('click', e => { if (menu.classList.contains('aberto') && !e.target.closest('.topo')) fecharMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aberto')) fecharMenu(); });
 render(window.DADOS);
 iniciarFirebase().then(async f => { window.iniciarDepoimentos?.(f)?.catch(console.error); if (f) { const r = await lerConteudo(f); render(r.dados, r.fotos); } }).catch(console.error);
