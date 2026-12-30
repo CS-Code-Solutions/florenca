@@ -30,4 +30,4 @@ $('#pontos').onclick = e => { if (e.target.dataset.i) ir(+e.target.dataset.i); }
 $('.burger').onclick = () => $('.links').classList.toggle('aberto');
 $('.links').onclick = () => $('.links').classList.remove('aberto');
 render(window.DADOS);
-iniciarFirebase().then(async f => { iniciarDepoimentos(f).catch(console.error); if (f) { const r = await lerConteudo(f); render(r.dados, r.fotos); } }).catch(console.error);
+iniciarFirebase().then(async f => { window.iniciarDepoimentos?.(f)?.catch(console.error); if (f) { const r = await lerConteudo(f); render(r.dados, r.fotos); } }).catch(console.error);

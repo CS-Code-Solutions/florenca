@@ -78,9 +78,9 @@ $('#salvar').onclick = async () => {
       await f.fs.setDoc(f.fs.doc(f.db, 'fotos', id), { data: o[k] });
       fotos['foto:' + id] = o[k]; o[k] = 'foto:' + id;
     }
-    await f.fs.setDoc(f.fs.doc(f.db, 'site', 'conteudo'), D);
+    await Promise.race([f.fs.setDoc(f.fs.doc(f.db, 'site', 'conteudo'), D), new Promise((_, erro) => setTimeout(() => erro({ code: 'sem resposta do banco' }), 30000))]);
     aviso('Salvo! O site já mostra as mudanças.');
-  } catch (e) { console.error(e); aviso('Não foi possível salvar. Confira as regras e o UID do administrador.'); }
+  } catch (e) { console.error(e); aviso(e.code === 'permission-denied' ? `Não salvou: sem permissão. Nas Regras do Firestore, use o UID ${f.auth.currentUser.uid} e publique.` : `Não salvou (${e.code || e.message}).`); }
   botao.disabled = false;
 };
 const abrir = sim => { $('#login').hidden = sim; $('#painel').hidden = !sim; };
