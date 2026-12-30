@@ -1,30 +1,128 @@
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;color:#1E2A45;background:#F6F3F0}
-[hidden]{display:none!important}
-input,select,textarea,button{font:inherit}
-input,select,textarea{display:block;width:100%;padding:10px 12px;border:1px solid #8D94A6;border-radius:10px;background:#fff}
-label{display:block;font-size:14px;margin-bottom:10px}
-button{min-height:44px;padding:8px 18px;border:1px solid #1E2A45;border-radius:999px;background:#fff;color:#1E2A45;cursor:pointer}
-.p{background:#F29A8C;border-color:#F29A8C;font-weight:600}
-.on{background:#1E2A45;color:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#fff;position:sticky;top:0;z-index:2}
-header img{width:110px}
-main{max-width:900px;margin:0 auto;padding:16px}
-nav{display:flex;flex-wrap:wrap;gap:8px}
-.card{display:flex;flex-wrap:wrap;gap:18px;background:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
-.card>.foto{flex:1 1 220px;max-width:300px}
-.card>.campos{flex:2 1 280px}
-.foto img{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:8px}
-#login{position:relative;width:min(400px,calc(100% - 32px));margin:9vh auto;padding:30px 28px;background:#fff;border-radius:28px;display:flex;flex-direction:column;gap:6px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-#login::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#1e2a4599,#1e2a45cc),url(img/living.jpg) center/cover}
-#login img{width:190px;align-self:center}
-#login h1{font-size:22px;font-weight:500}
-#login label{text-align:left}
-#login button{border:0;margin-top:6px}
-#login p{font-size:14px;margin:8px 0 0}
-.assinatura-cs{margin-top:10px;font-size:13px;opacity:.85}
-.assinatura-cs a{color:inherit;text-decoration:none}
-.assinatura-cs a:hover{text-decoration:underline}
-.login-cs{margin-top:12px;color:#5A6172;font-size:12px}
-#aviso{position:fixed;left:16px;right:16px;bottom:16px;z-index:5;max-width:600px;margin:0 auto;padding:14px 18px;border-radius:16px;background:#1E2A45;color:#fff;text-align:center;overflow-wrap:anywhere;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-#aviso:empty{display:none}
+const $ = s => document.querySelector(s);
+let f, D = structuredClone(window.DADOS), fotos = {}, aba = 'Banner';
+const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', projetosTit: 'Título dos projetos', processoTit: 'Título das etapas', depoimentosTit: 'Título dos depoimentos', contatoTit: 'Título do contato', contatoTxt: 'Texto do contato', rodape: 'Rodapé', whatsapp: 'WhatsApp com DDI e DDD (55...)', telefone: 'Telefone', instagram: 'Instagram', email: 'E-mail', endereco: 'Endereço', cidade: 'Cidade', logo: 'Logo' };
+const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
+const aviso = t => $('#aviso').textContent = t;
+const mudou = () => aviso('Há alterações não salvas.');
+function campo(obj, k, rotulo = ROTULOS[k] || k) {
+  const i = el('input', { value: obj[k] ?? '' });
+  i.oninput = () => { obj[k] = i.value; mudou(); };
+  return el('label', {}, rotulo, i);
+}
+function reduzir(file, png) {
+  return new Promise((ok, erro) => {
+    const img = new Image();
+    img.onload = () => {
+      const r = Math.min(1, 1400 / Math.max(img.width, img.height));
+      const c = el('canvas', { width: img.width * r, height: img.height * r });
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      ok(c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.78));
+    };
+    img.onerror = erro;
+    img.src = URL.createObjectURL(file);
+  });
+}
+function foto(obj, k, rotulo) {
+  const img = el('img', { src: fotos[obj[k]] || obj[k], alt: rotulo });
+  const i = el('input', { type: 'file', accept: 'image/*' });
+  i.onchange = async () => {
+    if (!i.files[0]) return;
+    const data = await reduzir(i.files[0], k === 'logo');
+    if (data.length > 900000) return aviso('Imagem grande demais. Escolha outra.');
+    obj[k] = img.src = data; mudou();
+  };
+  return el('div', { className: 'foto' }, img, el('label', {}, rotulo, i));
+}
+const card = (...x) => el('div', { className: 'card' }, ...x);
+function desenhar() {
+  const lista = aba === 'Banner' ? D.banner : aba === 'Projetos' ? D.projetos : null;
+  $('#abas').replaceChildren(...['Banner', 'Projetos', 'Textos', 'Contato', 'Imagens', 'Depoimentos'].map(n => el('button', { textContent: n, className: n === aba ? 'on' : '', onclick: () => { aba = n; desenhar(); } })));
+  $('#add').hidden = !lista;
+  if (aba === 'Depoimentos') return depoimentos();
+  if (lista) {
+    $('#itens').replaceChildren(...lista.map((x, i) => {
+      const campos = el('div', { className: 'campos' });
+      for (const k of aba === 'Banner' ? ['chamada', 'titulo', 'texto'] : ['titulo', 'texto']) campos.append(campo(x, k));
+      if (aba === 'Banner') {
+        const s = el('select');
+        ['Embaixo à esquerda', 'Em cima à direita', 'Centro', 'Embaixo à direita', 'Em cima à esquerda'].forEach((t, n) => s.add(new Option(t, n + 1)));
+        s.value = x.pos; s.onchange = () => { x.pos = s.value; mudou(); };
+        campos.append(el('label', {}, 'Posição do texto', s));
+      }
+      const mover = p => { const j = i + p; if (j < 0 || j >= lista.length) return; [lista[i], lista[j]] = [lista[j], lista[i]]; mudou(); desenhar(); };
+      campos.append(el('button', { textContent: 'Subir', onclick: () => mover(-1) }), ' ', el('button', { textContent: 'Descer', onclick: () => mover(1) }), ' ',
+        el('button', { textContent: 'Remover', onclick: () => { if (confirm('Remover esta foto?')) { lista.splice(i, 1); mudou(); desenhar(); } } }));
+      return card(foto(x, 'img', 'Trocar foto'), campos);
+    }));
+  } else if (aba === 'Imagens') {
+    $('#itens').replaceChildren(card(foto(D.imagens, 'logo', ROTULOS.logo)));
+  } else {
+    const o = aba === 'Textos' ? D.textos : D.contato;
+    $('#itens').replaceChildren(card(el('div', { className: 'campos' }, ...Object.keys(o).map(k => campo(o, k, ROTULOS[k] || k.replace('etapa', 'Etapa ').replace('Txt', ': descrição'))))));
+  }
+}
+$('#add').onclick = () => {
+  const novo = { img: 'img/living.jpg', titulo: 'Novo título', texto: '' };
+  if (aba === 'Banner') D.banner.push({ ...novo, chamada: '', pos: '3' }); else D.projetos.push(novo);
+  mudou(); desenhar();
+};
+$('#salvar').onclick = async () => {
+  if (!f) return aviso('Configure o Firebase para salvar.');
+  const botao = $('#salvar'); botao.disabled = true; aviso('Salvando...');
+  try {
+    const alvos = [...D.banner, ...D.projetos].map(x => [x, 'img']).concat([[D.imagens, 'logo']]);
+    for (const [o, k] of alvos) {
+      if (!o[k].startsWith('data:')) continue;
+      const id = crypto.randomUUID();
+      await f.fs.setDoc(f.fs.doc(f.db, 'fotos', id), { data: o[k] });
+      fotos['foto:' + id] = o[k]; o[k] = 'foto:' + id;
+    }
+    await Promise.race([f.fs.setDoc(f.fs.doc(f.db, 'site', 'conteudo'), D), new Promise((_, erro) => setTimeout(() => erro({ code: 'sem resposta do banco' }), 30000))]);
+    aviso('Salvo! O site já mostra as mudanças.');
+  } catch (e) { console.error(e); aviso(e.code === 'permission-denied' ? `Não salvou: sem permissão. Nas Regras do Firestore, use o UID ${f.auth.currentUser.uid} e publique.` : `Não salvou (${e.code || e.message}).`); }
+  botao.disabled = false;
+};
+const abrir = sim => { $('#login').hidden = sim; $('#painel').hidden = !sim; };
+(async () => {
+  try { f = await iniciarFirebase(); } catch (e) { console.error(e); }
+  if (!f) { $('#msg').textContent = window.FIREBASE_CONFIG?.apiKey ? 'Não foi possível carregar o Firebase. Verifique a conexão e recarregue.' : 'Firebase ainda não configurado.'; $('#login').onsubmit = e => e.preventDefault(); return; }
+  f.au.onAuthStateChanged(f.auth, async u => {
+    abrir(!!u);
+    if (!u) return;
+    try { const r = await lerConteudo(f); D = r.dados; fotos = r.fotos; delete D.imagens.destaque; delete D.textos.destaqueTit; delete D.textos.destaqueTxt; desenhar(); }
+    catch (e) { console.error(e); abrir(false); $('#msg').textContent = 'Erro ao carregar o conteúdo. Recarregue a página.'; }
+  });
+  $('#login').onsubmit = async e => {
+    e.preventDefault();
+    try { await f.au.signInWithEmailAndPassword(f.auth, $('#email').value, $('#senha').value); $('#senha').value = ''; }
+    catch (erro) { $('#msg').textContent = `Não foi possível entrar (${erro.code}). Confira o e-mail e a senha.`; }
+  };
+  $('#sair').onclick = () => f.au.signOut(f.auth);
+})();
+
+async function depoimentos() {
+  const caixa = $('#itens');
+  if (!f) return caixa.replaceChildren('Configure o Firebase para ver os depoimentos.');
+  caixa.replaceChildren('Carregando...');
+  const { fs, db } = f;
+  const ler = async (col, campo) => (await fs.getDocs(fs.query(fs.collection(db, col), fs.orderBy(campo, 'desc'), fs.limit(50)))).docs;
+  try {
+    const [novos, aceitos] = await Promise.all([ler('pendentes', 'criado'), ler('depoimentos', 'aprovadoEm')]);
+    if (aba !== 'Depoimentos') return;
+    const agir = async acao => { try { await acao(); } catch (e) { console.error(e); alert('Não foi possível concluir. Confira as regras.'); } depoimentos(); };
+    const item = (d, extra, ...botoes) => { const x = d.data(); return card(el('div', { className: 'campos' }, el('strong', { textContent: `${x.nome} · ${'★'.repeat(x.nota)}` }), el('p', { textContent: x.texto }), el('small', { textContent: extra }), el('div', {}, ...botoes))); };
+    const botao = (textContent, onclick, className = '') => el('button', { textContent, onclick, className });
+    caixa.replaceChildren(
+      el('h2', { textContent: `Aguardando aprovação (${novos.length})` }),
+      ...novos.map(d => item(d, '', botao('Aceitar', () => agir(() => {
+        const lote = fs.writeBatch(db);
+        lote.set(fs.doc(db, 'depoimentos', d.id), { ...d.data(), aprovadoEm: fs.serverTimestamp() });
+        lote.delete(d.ref);
+        return lote.commit();
+      }), 'p'), ' ', botao('Recusar', () => { if (confirm('Recusar e apagar?')) agir(() => fs.deleteDoc(d.ref)); }))),
+      el('h2', { textContent: 'Aprovados' }),
+      ...aceitos.map((d, i) => item(d, i < 10 ? 'Aparecendo no site' : 'Fora dos 10 mais recentes', botao('Remover', () => { if (confirm('Remover do site?')) agir(() => fs.deleteDoc(d.ref)); })))
+    );
+  } catch (e) { console.error(e); caixa.replaceChildren('Erro ao carregar. Publique as novas regras do Firestore.'); }
+}
