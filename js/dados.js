@@ -10,6 +10,7 @@ window.DADOS = {
     b('quarto2', 'Quartos', 'Cada centímetro pensado em você', 'Projeto de designers de interiores, do traço à montagem.', '5')
   ],
   projetos: [
+    p('sala', 'Sala com adega', 'Painel de TV, lareira e adega iluminada'),
     p('cozinha2', 'Cozinha integrada', 'Armários claros e luz embutida'),
     p('quarto2', 'Quarto do casal', 'Cômoda, painel e roupeiro espelhado'),
     p('quarto1', 'Suíte em madeira', 'Painel, bancada e espelho iluminado'),
