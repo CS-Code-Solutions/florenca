@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florença Ambientes Planejados | Móveis sob medida</title>
+<meta name="description" content="Móveis planejados e sob medida, com projeto de designers de interiores.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="barra"></div>
+<header class="topo">
+  <a href="#inicio"><img id="logo" src="img/logo.jpg" alt="Florença"></a>
+  <nav class="links"><a href="#projetos">Projetos</a><a href="#processo">Como trabalhamos</a></nav>
+  <a class="cta" href="#contato">Orçamento</a>
+  <button class="burger" aria-label="Menu">☰</button>
+</header>
+<section id="inicio" class="car">
+  <div id="slides"></div>
+  <div class="ctl"><button class="seta" id="ant" aria-label="Anterior">‹</button><span id="pontos"></span><button class="seta" id="prox" aria-label="Próxima">›</button></div>
+</section>
+<section class="faixa">
+  <img id="destaque" class="fundo" src="img/jantar.jpg" alt="Ambiente integrado">
+  <div class="caixa sobe"><h2 data-t="destaqueTit"></h2><p data-t="destaqueTxt"></p></div>
+</section>
+<section id="projetos" class="bloco">
+  <h2 class="sobe" data-t="projetosTit"></h2>
+  <div id="grade"></div>
+</section>
+<section id="processo" class="bloco claro">
+  <h2 class="sobe" data-t="processoTit"></h2>
+  <ol>
+    <li class="sobe"><h3 data-t="etapa1"></h3><p data-t="etapa1Txt"></p></li>
+    <li class="sobe"><h3 data-t="etapa2"></h3><p data-t="etapa2Txt"></p></li>
+    <li class="sobe"><h3 data-t="etapa3"></h3><p data-t="etapa3Txt"></p></li>
+    <li class="sobe"><h3 data-t="etapa4"></h3><p data-t="etapa4Txt"></p></li>
+  </ol>
+</section>
+<section id="contato" class="bloco escuro">
+  <h2 class="sobe" data-t="contatoTit"></h2>
+  <p data-t="contatoTxt"></p>
+  <a id="falar" class="cta" target="_blank" rel="noopener"></a>
+  <p id="dados"></p>
+</section>
+<footer data-t="rodape"></footer>
+<script src="js/dados.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/fb.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

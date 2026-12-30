@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<form id="login">
+  <img src="img/logo.jpg" alt="Florença">
+  <h1>Área administrativa</h1>
+  <label>E-mail<input id="email" type="email" required autocomplete="username"></label>
+  <label>Senha<input id="senha" type="password" required autocomplete="current-password"></label>
+  <button class="p">Entrar</button>
+  <p id="msg"></p>
+</form>
+<div id="painel" hidden>
+  <header><img src="img/logo.jpg" alt="Florença"><div><button class="p" id="salvar">Salvar</button> <button id="sair">Sair</button></div></header>
+  <main><nav id="abas"></nav><p id="aviso"></p><div id="itens"></div><button id="add">+ Adicionar foto</button></main>
+</div>
+<script src="js/dados.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/fb.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
