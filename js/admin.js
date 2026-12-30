@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-let f, D = structuredClone(window.DADOS), fotos = {}, aba = 'Banner';
+let f, D = structuredClone(window.DADOS), fotos = {}, aba = 'Banner', editando = null;
 const ROTULOS = { chamada: 'Chamada', titulo: 'Título', texto: 'Texto', projetosTit: 'Título dos projetos', processoTit: 'Título das etapas', depoimentosTit: 'Título dos depoimentos', contatoTit: 'Título do contato', contatoTxt: 'Texto do contato', rodape: 'Rodapé', whatsapp: 'WhatsApp com DDI e DDD (55...)', telefone: 'Telefone', instagram: 'Instagram', email: 'E-mail', endereco: 'Endereço', cidade: 'Cidade', logo: 'Logo' };
 const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const aviso = t => $('#aviso').textContent = t;
@@ -23,7 +23,7 @@ function reduzir(file, png) {
     img.src = URL.createObjectURL(file);
   });
 }
-function foto(obj, k, rotulo) {
+function foto(obj, k, rotulo, aberto = true) {
   const img = el('img', { src: fotos[obj[k]] || obj[k], alt: rotulo });
   const i = el('input', { type: 'file', accept: 'image/*' });
   i.onchange = async () => {
@@ -32,39 +32,79 @@ function foto(obj, k, rotulo) {
     if (data.length > 900000) return aviso('Imagem grande demais. Escolha outra.');
     obj[k] = img.src = data; mudou();
   };
-  return el('div', { className: 'foto' }, img, el('label', {}, rotulo, i));
+  return aberto
+    ? el('div', { className: 'foto' }, img, el('label', {}, rotulo, i))
+    : el('div', { className: 'foto' }, img);
 }
-const card = (...x) => el('div', { className: 'card' }, ...x);
+const card = (classe, ...x) => el('div', { className: `card ${classe}`.trim() }, ...x);
 function desenhar() {
   const lista = aba === 'Banner' ? D.banner : aba === 'Projetos' ? D.projetos : null;
-  $('#abas').replaceChildren(...['Banner', 'Projetos', 'Textos', 'Contato', 'Imagens', 'Depoimentos'].map(n => el('button', { textContent: n, className: n === aba ? 'on' : '', onclick: () => { aba = n; desenhar(); } })));
+  $('#abas').replaceChildren(...['Banner', 'Projetos', 'Textos', 'Contato', 'Imagens', 'Depoimentos'].map(n => el('button', {
+    textContent: n,
+    className: n === aba ? 'on' : '',
+    onclick: () => { aba = n; editando = null; desenhar(); }
+  })));
   $('#add').hidden = !lista;
   if (aba === 'Depoimentos') return depoimentos();
   if (lista) {
     $('#itens').replaceChildren(...lista.map((x, i) => {
-      const campos = el('div', { className: 'campos' });
-      for (const k of aba === 'Banner' ? ['chamada', 'titulo', 'texto'] : ['titulo', 'texto']) campos.append(campo(x, k));
-      if (aba === 'Banner') {
-        const s = el('select');
-        ['Embaixo à esquerda', 'Em cima à direita', 'Centro', 'Embaixo à direita', 'Em cima à esquerda'].forEach((t, n) => s.add(new Option(t, n + 1)));
-        s.value = x.pos; s.onchange = () => { x.pos = s.value; mudou(); };
-        campos.append(el('label', {}, 'Posição do texto', s));
+      const chave = `${aba}:${i}`;
+      const aberto = editando === chave;
+      const campos = el('div', { className: 'campos' },
+        el('p', { className: 'resumo-titulo', textContent: x.titulo || 'Sem título' }),
+        el('p', { className: 'resumo-sub', textContent: x.chamada || x.texto || '' })
+      );
+      const mover = p => {
+        const j = i + p;
+        if (j < 0 || j >= lista.length) return;
+        [lista[i], lista[j]] = [lista[j], lista[i]];
+        if (editando === chave) editando = `${aba}:${j}`;
+        else if (editando === `${aba}:${j}`) editando = chave;
+        mudou(); desenhar();
+      };
+      campos.append(el('div', { className: 'acoes-card' },
+        el('button', {
+          textContent: aberto ? 'Fechar' : 'Editar',
+          className: aberto ? 'on' : 'p',
+          onclick: () => { editando = aberto ? null : chave; desenhar(); }
+        }),
+        el('button', { textContent: 'Subir', onclick: () => mover(-1) }),
+        el('button', { textContent: 'Descer', onclick: () => mover(1) }),
+        el('button', {
+          textContent: 'Remover',
+          onclick: () => {
+            if (confirm('Remover esta foto?')) {
+              lista.splice(i, 1);
+              if (editando === chave) editando = null;
+              mudou(); desenhar();
+            }
+          }
+        })
+      ));
+      if (aberto) {
+        const extra = el('div', { className: 'editor-extra' });
+        for (const k of aba === 'Banner' ? ['chamada', 'titulo', 'texto'] : ['titulo', 'texto']) extra.append(campo(x, k));
+        if (aba === 'Banner') {
+          const s = el('select');
+          ['Embaixo à esquerda', 'Em cima à direita', 'Centro', 'Embaixo à direita', 'Em cima à esquerda'].forEach((t, n) => s.add(new Option(t, n + 1)));
+          s.value = x.pos; s.onchange = () => { x.pos = s.value; mudou(); };
+          extra.append(el('label', {}, 'Posição do texto', s));
+        }
+        campos.append(extra);
       }
-      const mover = p => { const j = i + p; if (j < 0 || j >= lista.length) return; [lista[i], lista[j]] = [lista[j], lista[i]]; mudou(); desenhar(); };
-      campos.append(el('button', { textContent: 'Subir', onclick: () => mover(-1) }), ' ', el('button', { textContent: 'Descer', onclick: () => mover(1) }), ' ',
-        el('button', { textContent: 'Remover', onclick: () => { if (confirm('Remover esta foto?')) { lista.splice(i, 1); mudou(); desenhar(); } } }));
-      return card(foto(x, 'img', 'Trocar foto'), campos);
+      return card(aberto ? 'aberto' : '', foto(x, 'img', 'Trocar foto', aberto), campos);
     }));
   } else if (aba === 'Imagens') {
-    $('#itens').replaceChildren(card(foto(D.imagens, 'logo', ROTULOS.logo)));
+    $('#itens').replaceChildren(card('aberto', foto(D.imagens, 'logo', ROTULOS.logo, true)));
   } else {
     const o = aba === 'Textos' ? D.textos : D.contato;
-    $('#itens').replaceChildren(card(el('div', { className: 'campos' }, ...Object.keys(o).map(k => campo(o, k, ROTULOS[k] || k.replace('etapa', 'Etapa ').replace('Txt', ': descrição'))))));
+    $('#itens').replaceChildren(card('aberto', el('div', { className: 'campos' }, ...Object.keys(o).map(k => campo(o, k, ROTULOS[k] || k.replace('etapa', 'Etapa ').replace('Txt', ': descrição'))))));
   }
 }
 $('#add').onclick = () => {
   const novo = { img: 'img/living.jpg', titulo: 'Novo título', texto: '' };
   if (aba === 'Banner') D.banner.push({ ...novo, chamada: '', pos: '3' }); else D.projetos.push(novo);
+  editando = `${aba}:${(aba === 'Banner' ? D.banner : D.projetos).length - 1}`;
   mudou(); desenhar();
 };
 $('#salvar').onclick = async () => {
@@ -124,7 +164,7 @@ async function depoimentos() {
     const [novos, aceitos] = await Promise.all([ler('pendentes', 'criado'), ler('depoimentos', 'aprovadoEm')]);
     if (aba !== 'Depoimentos') return;
     const agir = async acao => { try { await acao(); } catch (e) { console.error(e); alert('Não foi possível concluir. Confira as regras.'); } depoimentos(); };
-    const item = (d, extra, ...botoes) => { const x = d.data(); return card(el('div', { className: 'campos' }, el('strong', { textContent: `${x.nome} · ${'★'.repeat(x.nota)}` }), el('p', { textContent: x.texto }), el('small', { textContent: extra }), el('div', {}, ...botoes))); };
+    const item = (d, extra, ...botoes) => { const x = d.data(); return card('aberto', el('div', { className: 'campos' }, el('strong', { textContent: `${x.nome} · ${'★'.repeat(x.nota)}` }), el('p', { textContent: x.texto }), el('small', { textContent: extra }), el('div', { className: 'acoes-card' }, ...botoes))); };
     const botao = (textContent, onclick, className = '') => el('button', { textContent, onclick, className });
     caixa.replaceChildren(
       el('h2', { textContent: `Aguardando aprovação (${novos.length})` }),
@@ -133,7 +173,7 @@ async function depoimentos() {
         lote.set(fs.doc(db, 'depoimentos', d.id), { ...d.data(), aprovadoEm: fs.serverTimestamp() });
         lote.delete(d.ref);
         return lote.commit();
-      }), 'p'), ' ', botao('Recusar', () => { if (confirm('Recusar e apagar?')) agir(() => fs.deleteDoc(d.ref)); }))),
+      }), 'p'), botao('Recusar', () => { if (confirm('Recusar e apagar?')) agir(() => fs.deleteDoc(d.ref)); }))),
       el('h2', { textContent: 'Aprovados' }),
       ...aceitos.map((d, i) => item(d, i < 10 ? 'Aparecendo no site' : 'Fora dos 10 mais recentes', botao('Remover', () => { if (confirm('Remover do site?')) agir(() => fs.deleteDoc(d.ref)); })))
     );
